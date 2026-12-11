@@ -1,6 +1,5 @@
 node_modules/
 android/
-www/css/app.css
 *.apk
 *.aab
 .DS_Store
