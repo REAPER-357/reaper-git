@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="black">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#000000" id="metaThemeColor" />
+  <title>Reaper Git</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./assets/icon.png" />
+  <link rel="stylesheet" href="./css/app.css" />
+</head>
+<body class="min-h-screen bg-bg text-textMain antialiased selection:bg-accent selection:text-accentText">
+
+  <!-- INLINE SVG ICON SPRITE (100% Offline, Zero Dependencies) -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+    <symbol id="ico-git" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/>
+    </symbol>
+    <symbol id="ico-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
+    </symbol>
+    <symbol id="ico-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+    </symbol>
+    <symbol id="ico-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+    </symbol>
+    <symbol id="ico-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+    </symbol>
+    <symbol id="ico-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
+    </symbol>
+    <symbol id="ico-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </symbol>
+    <symbol id="ico-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+    </symbol>
+    <symbol id="ico-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>
+    </symbol>
+    <symbol id="ico-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+    </symbol>
+    <symbol id="ico-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+    </symbol>
+    <symbol id="ico-fork" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9"/><path d="M12 12v3"/>
+    </symbol>
+    <symbol id="ico-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"/>
+    </symbol>
+  </svg>
+
+  <!-- SPLASH / LOADING OVERLAY (Uses icon.png) -->
+  <div id="splashScreen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-bg transition-opacity duration-300">
+    <div class="relative flex items-center justify-center w-28 h-28 rounded-3xl bg-surface border border-borderCol shadow-2xl mb-5 overflow-hidden">
+      <img src="./assets/icon.png" alt="Reaper Git" class="w-24 h-24 object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+      <svg class="hidden w-14 h-14 text-accent"><use href="#ico-git"/></svg>
+    </div>
+    <h1 class="text-2xl font-extrabold tracking-tight text-textMain">REAPER GIT</h1>
+    <p class="text-xs tracking-widest uppercase text-textMuted mt-1">Repository Launcher</p>
+  </div>
+
+  <!-- TOP BAR -->
+  <header class="sticky top-0 z-30 bg-bg/95 backdrop-blur border-b border-borderCol">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-accent shrink-0"></span>
+        <div class="min-w-0">
+          <h1 class="text-base font-extrabold tracking-wide uppercase truncate">Reaper Git</h1>
+          <p id="headerSubtitle" class="text-xs text-textMuted truncate">No GitHub profile linked</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btnRefresh" type="button" title="Sync from GitHub" class="p-2.5 rounded-xl bg-surface border border-borderCol hover:border-highlight text-textMain transition active:scale-95">
+          <svg id="refreshIcon" class="w-5 h-5"><use href="#ico-refresh"/></svg>
+        </button>
+        <button id="btnOpenSettings" type="button" title="Settings & Theme" class="p-2.5 rounded-xl bg-surface border border-borderCol hover:border-highlight text-textMain transition active:scale-95">
+          <svg class="w-5 h-5"><use href="#ico-settings"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- GITHUB URL / USERNAME BAR -->
+    <div class="max-w-3xl mx-auto px-4 pb-3">
+      <form id="profileForm" class="flex gap-2">
+        <input
+          id="githubInput"
+          type="text"
+          placeholder="https://github.com/username or username"
+          autocomplete="off"
+          autocapitalize="none"
+          spellcheck="false"
+          class="flex-1 min-w-0 px-3.5 py-2.5 text-sm rounded-xl bg-surface border border-borderCol text-textMain placeholder-textMuted focus:outline-none focus:border-accent"
+        />
+        <button
+          type="submit"
+          class="px-4 py-2.5 text-sm font-bold rounded-xl bg-accent text-accentText hover:opacity-90 transition active:scale-95 shrink-0"
+        >
+          Load
+        </button>
+      </form>
+
+      <!-- SEARCH & FILTER CONTROLS -->
+      <div class="mt-2.5 flex flex-wrap items-center gap-2">
+        <div class="relative flex-1 min-w-[180px]">
+          <svg class="w-4 h-4 text-textMuted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"><use href="#ico-search"/></svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Filter repositories..."
+            class="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg bg-surface border border-borderCol text-textMain placeholder-textMuted focus:outline-none focus:border-accent"
+          />
+        </div>
+
+        <div class="flex items-center gap-1.5 text-xs font-semibold">
+          <button type="button" data-filter="all" class="filter-btn px-2.5 py-1.5 rounded-lg border transition">All</button>
+          <button type="button" data-filter="launch" class="filter-btn px-2.5 py-1.5 rounded-lg border transition">Launchable</button>
+          <button type="button" data-filter="pinned" class="filter-btn px-2.5 py-1.5 rounded-lg border transition">Pinned</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- STATUS / ERROR BANNER -->
+  <div id="statusBanner" class="hidden max-w-3xl mx-auto px-4 pt-3">
+    <div id="statusText" class="px-3.5 py-2.5 rounded-xl text-xs font-medium bg-surfaceAlt border border-borderCol text-textMain"></div>
+  </div>
+
+  <!-- REPOSITORY LIST -->
+  <main class="max-w-3xl mx-auto px-4 py-4 pb-20">
+    <div class="flex items-center justify-between text-xs text-textMuted mb-3 px-0.5">
+      <span id="repoCountLabel">0 repositories</span>
+      <span id="lastSyncLabel">Never synced</span>
+    </div>
+
+    <div id="repoGrid" class="grid grid-cols-1 gap-3"></div>
+
+    <!-- EMPTY STATE -->
+    <div id="emptyState" class="hidden text-center py-14 px-4 rounded-2xl bg-surface border border-borderCol">
+      <svg class="w-10 h-10 mx-auto text-textMuted mb-3"><use href="#ico-git"/></svg>
+      <p class="text-sm font-bold text-textMain">No repositories to display</p>
+      <p class="text-xs text-textMuted mt-1 max-w-xs mx-auto">Enter a GitHub profile link above and tap Load to compile your repositories.</p>
+    </div>
+  </main>
+
+  <!-- MODAL 1: PER-REPO GEAR CONFIG -->
+  <div id="repoGearModal" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-xs p-3">
+    <div class="w-full max-w-md rounded-2xl bg-surface border border-borderCol p-4 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-borderCol">
+        <div class="min-w-0 pr-2">
+          <p class="text-[11px] uppercase tracking-wider text-highlight font-bold">Repository Settings</p>
+          <h2 id="gearRepoTitle" class="text-base font-extrabold truncate">repo-name</h2>
+        </div>
+        <button type="button" data-close="repoGearModal" class="p-2 rounded-lg bg-surfaceAlt text-textMuted hover:text-textMain">
+          <svg class="w-4 h-4"><use href="#ico-close"/></svg>
+        </button>
+      </div>
+
+      <div class="space-y-4 py-4">
+        <!-- Toggle Show Launch Button -->
+        <label class="flex items-center justify-between gap-3 cursor-pointer p-3 rounded-xl bg-surfaceAlt border border-borderCol">
+          <div>
+            <p class="text-sm font-bold text-textMain">Display Launch Button</p>
+            <p class="text-xs text-textMuted">Show a Launch button on this repository card</p>
+          </div>
+          <input id="gearShowLaunch" type="checkbox" class="w-5 h-5 accent-[var(--accent)] rounded cursor-pointer" />
+        </label>
+
+        <!-- Custom Launch URL -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="gearLaunchUrl" class="text-xs font-bold uppercase tracking-wide text-textMuted">Launch URL (Opens in Firefox)</label>
+            <button id="gearResetUrl" type="button" class="text-[11px] font-semibold text-highlight hover:underline">Auto-fill Pages URL</button>
+          </div>
+          <input
+            id="gearLaunchUrl"
+            type="url"
+            placeholder="https://username.github.io/repo/"
+            class="w-full px-3 py-2.5 text-sm rounded-xl bg-bg border border-borderCol text-textMain placeholder-textMuted focus:outline-none focus:border-accent"
+          />
+        </div>
+
+        <!-- Pin Repo Toggle -->
+        <label class="flex items-center justify-between gap-3 cursor-pointer p-3 rounded-xl bg-surfaceAlt border border-borderCol">
+          <div>
+            <p class="text-sm font-bold text-textMain">Pin to Top</p>
+            <p class="text-xs text-textMuted">Keep this repository above unpinned items</p>
+          </div>
+          <input id="gearPinned" type="checkbox" class="w-5 h-5 accent-[var(--accent)] rounded cursor-pointer" />
+        </label>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2 border-t border-borderCol">
+        <button type="button" data-close="repoGearModal" class="px-4 py-2 text-xs font-bold rounded-xl bg-surfaceAlt text-textMain">Cancel</button>
+        <button id="gearSaveBtn" type="button" class="px-5 py-2 text-xs font-bold rounded-xl bg-accent text-accentText">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: REPOSITORY INFO -->
+  <div id="repoInfoModal" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-xs p-3">
+    <div class="w-full max-w-lg max-h-[85vh] flex flex-col rounded-2xl bg-surface border border-borderCol p-4 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-borderCol shrink-0">
+        <div class="min-w-0 pr-2">
+          <p id="infoOwner" class="text-[11px] uppercase tracking-wider text-highlight font-bold">OWNER</p>
+          <h2 id="infoTitle" class="text-base font-extrabold truncate">repo-name</h2>
+        </div>
+        <button type="button" data-close="repoInfoModal" class="p-2 rounded-lg bg-surfaceAlt text-textMuted hover:text-textMain">
+          <svg class="w-4 h-4"><use href="#ico-close"/></svg>
+        </button>
+      </div>
+
+      <div class="overflow-y-auto py-3 space-y-3 text-sm">
+        <p id="infoDesc" class="text-textMain leading-relaxed">No description provided.</p>
+
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="p-2.5 rounded-xl bg-surfaceAlt border border-borderCol">
+            <span class="text-textMuted block">Language</span>
+            <span id="infoLang" class="font-bold text-textMain mt-0.5 block">—</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-surfaceAlt border border-borderCol">
+            <span class="text-textMuted block">Updated</span>
+            <span id="infoUpdated" class="font-bold text-textMain mt-0.5 block">—</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-surfaceAlt border border-borderCol">
+            <span class="text-textMuted block">Default Branch</span>
+            <span id="infoBranch" class="font-bold text-textMain mt-0.5 block">main</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-surfaceAlt border border-borderCol">
+            <span class="text-textMuted block">GitHub Pages</span>
+            <span id="infoPages" class="font-bold text-textMain mt-0.5 block">No</span>
+          </div>
+        </div>
+
+        <div id="infoTopics" class="flex flex-wrap gap-1.5"></div>
+
+        <!-- Optional README preview -->
+        <div class="pt-2 border-t border-borderCol">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-textMuted">README.md</span>
+            <button id="btnLoadReadme" type="button" class="text-xs font-bold text-highlight hover:underline">Fetch README</button>
+          </div>
+          <pre id="readmeBox" class="hidden whitespace-pre-wrap break-words text-xs font-mono p-3 rounded-xl bg-bg border border-borderCol text-textMuted max-h-56 overflow-y-auto"></pre>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-3 border-t border-borderCol shrink-0">
+        <a id="infoRepoLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold rounded-xl bg-surfaceAlt border border-borderCol text-textMain">
+          <svg class="w-3.5 h-3.5"><use href="#ico-code"/></svg>
+          Open Repo
+        </a>
+        <a id="infoLaunchLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold rounded-xl bg-accent text-accentText">
+          <svg class="w-3.5 h-3.5"><use href="#ico-rocket"/></svg>
+          Launch
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: APP SETTINGS (Emblem icon.png, Themes, Colour Scheme) -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-xs p-3">
+    <div class="w-full max-w-md max-h-[90vh] flex flex-col rounded-2xl bg-surface border border-borderCol p-4 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-borderCol shrink-0">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-textMuted">Settings</span>
+        <button type="button" data-close="settingsModal" class="p-2 rounded-lg bg-surfaceAlt text-textMuted hover:text-textMain">
+          <svg class="w-4 h-4"><use href="#ico-close"/></svg>
+        </button>
+      </div>
+
+      <div class="overflow-y-auto py-4 space-y-5">
+        <!-- Large Emblem at top of Settings -->
+        <div class="flex flex-col items-center text-center">
+          <div class="w-20 h-20 rounded-2xl bg-surfaceAlt border border-borderCol flex items-center justify-center overflow-hidden mb-2 shadow-md">
+            <img src="./assets/icon.png" alt="Reaper Git Emblem" class="w-16 h-16 object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <svg class="hidden w-10 h-10 text-accent"><use href="#ico-git"/></svg>
+          </div>
+          <h3 class="text-base font-extrabold tracking-tight">REAPER GIT</h3>
+          <p class="text-xs text-textMuted">Offline GitHub Launcher • v1.0.0</p>
+        </div>
+
+        <!-- Theme Selector -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-textMuted mb-2">Theme</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-theme-choice="black" class="theme-choice-btn py-2.5 px-3 rounded-xl border text-xs font-bold transition">
+              Black
+            </button>
+            <button type="button" data-theme-choice="dark" class="theme-choice-btn py-2.5 px-3 rounded-xl border text-xs font-bold transition">
+              Dark
+            </button>
+            <button type="button" data-theme-choice="light" class="theme-choice-btn py-2.5 px-3 rounded-xl border text-xs font-bold transition">
+              Light
+            </button>
+          </div>
+        </div>
+
+        <!-- Colour Scheme Presets + Custom Pickers -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-textMuted mb-2">Colour Scheme</label>
+          <div id="colorPresets" class="grid grid-cols-6 gap-2 mb-3"></div>
+
+          <div class="grid grid-cols-2 gap-3 p-3 rounded-xl bg-surfaceAlt border border-borderCol">
+            <label class="flex items-center justify-between gap-2 text-xs font-semibold cursor-pointer">
+              <span>Accent</span>
+              <input id="customAccentInput" type="color" class="w-8 h-8 rounded cursor-pointer bg-transparent border-0" />
+            </label>
+            <label class="flex items-center justify-between gap-2 text-xs font-semibold cursor-pointer">
+              <span>Highlight</span>
+              <input id="customHighlightInput" type="color" class="w-8 h-8 rounded cursor-pointer bg-transparent border-0" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Repo Display Preferences -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-textMuted mb-2">Repository Options</label>
+          <label class="flex items-center justify-between gap-3 cursor-pointer p-3 rounded-xl bg-surfaceAlt border border-borderCol">
+            <div>
+              <p class="text-sm font-bold text-textMain">Include Forked Repos</p>
+              <p class="text-xs text-textMuted">Show repositories forked from other users</p>
+            </div>
+            <input id="toggleShowForks" type="checkbox" class="w-5 h-5 accent-[var(--accent)] rounded cursor-pointer" />
+          </label>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-borderCol shrink-0">
+        <button type="button" data-close="settingsModal" class="w-full py-2.5 text-xs font-bold rounded-xl bg-accent text-accentText">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = "reaper_git_state_v1";
+
+      const COLOR_PRESETS = [
+        { name: "Crimson", accent: "#ef4444", highlight: "#f87171", text: "#ffffff" },
+        { name: "Emerald", accent: "#10b981", highlight: "#34d399", text: "#052e16" },
+        { name: "Cyan",    accent: "#06b6d4", highlight: "#22d3ee", text: "#083344" },
+        { name: "Amber",   accent: "#f59e0b", highlight: "#fbbf24", text: "#1c1917" },
+        { name: "Violet",  accent: "#8b5cf6", highlight: "#a78bfa", text: "#ffffff" },
+        { name: "Lime",    accent: "#84cc16", highlight: "#a3e635", text: "#1a2e05" }
+      ];
+
+      const defaultState = {
+        username: "",
+        repos: [],
+        lastSync: null,
+        repoPrefs: {}, // keyed by full_name: { showLaunch: boolean, launchUrl: string, pinned: boolean }
+        settings: {
+          theme: "black",
+          accent: "#ef4444",
+          highlight: "#f87171",
+          accentText: "#ffffff",
+          showForks: true
+        },
+        filter: "all",
+        search: ""
+      };
+
+      let state = loadState();
+      let activeGearRepo = null;
+      let activeInfoRepo = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return structuredClone(defaultState);
+          const parsed = JSON.parse(raw);
+          return {
+            ...structuredClone(defaultState),
+            ...parsed,
+            settings: { ...defaultState.settings, ...(parsed.settings || {}) }
+          };
+        } catch {
+          return structuredClone(defaultState);
+        }
+      }
+
+      function saveState() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
+
+      // Compute high-contrast foreground text color for any hex accent
+      function getContrastText(hex) {
+        const clean = hex.replace("#", "");
+        if (clean.length !== 6) return "#ffffff";
+        const r = parseInt(clean.slice(0, 2), 16);
+        const g = parseInt(clean.slice(2, 4), 16);
+        const b = parseInt(clean.slice(4, 6), 16);
+        const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+        return luminance > 0.62 ? "#09090b" : "#ffffff";
+      }
+
+      function applyThemeAndColors() {
+        const { theme, accent, highlight } = state.settings;
+        const accentText = getContrastText(accent);
+        state.settings.accentText = accentText;
+
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.style.setProperty("--accent", accent);
+        document.documentElement.style.setProperty("--highlight", highlight);
+        document.documentElement.style.setProperty("--accent-text", accentText);
+
+        const metaColors = { black: "#000000", dark: "#111318", light: "#f4f5f7" };
+        document.getElementById("metaThemeColor").setAttribute("content", metaColors[theme] || "#000000");
+
+        // Update theme buttons in settings
+        document.querySelectorAll(".theme-choice-btn").forEach((btn) => {
+          const active = btn.dataset.themeChoice === theme;
+          btn.className = active
+            ? "theme-choice-btn py-2.5 px-3 rounded-xl border border-accent bg-accent text-accentText text-xs font-bold transition"
+            : "theme-choice-btn py-2.5 px-3 rounded-xl border border-borderCol bg-surfaceAlt text-textMain text-xs font-bold transition";
+        });
+
+        document.getElementById("customAccentInput").value = accent;
+        document.getElementById("customHighlightInput").value = highlight;
+      }
+
+      function extractUsername(input) {
+        const trimmed = input.trim().replace(/\/+$/, "");
+        if (!trimmed) return "";
+        try {
+          if (trimmed.includes("github.com")) {
+            const url = new URL(trimmed.startsWith("http") ? trimmed : `https://${trimmed}`);
+            const parts = url.pathname.split("/").filter(Boolean);
+            return parts[0] || "";
+          }
+        } catch {}
+        return trimmed.replace(/^@/, "").split("/")[0];
+      }
+
+      function getDefaultLaunchUrl(repo) {
+        if (repo.homepage && repo.homepage.trim()) {
+          return repo.homepage.trim();
+        }
+        const owner = repo.owner?.login || state.username;
+        if (repo.name.toLowerCase() === `${owner.toLowerCase()}.github.io`) {
+          return `https://${owner.toLowerCase()}.github.io/`;
+        }
+        return `https://${owner.toLowerCase()}.github.io/${repo.name}/`;
+      }
+
+      function getRepoPref(repo) {
+        const existing = state.repoPrefs[repo.full_name];
+        if (existing) return existing;
+        return {
+          showLaunch: false,
+          launchUrl: getDefaultLaunchUrl(repo),
+          pinned: false
+        };
+      }
+
+      function showBanner(msg, isError = false) {
+        const banner = document.getElementById("statusBanner");
+        const text = document.getElementById("statusText");
+        banner.classList.remove("hidden");
+        text.textContent = msg;
+        text.className = isError
+          ? "px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-red-950/70 border border-red-500/60 text-red-200"
+          : "px-3.5 py-2.5 rounded-xl text-xs font-medium bg-surfaceAlt border border-borderCol text-textMain";
+      }
+
+      function hideBanner() {
+        document.getElementById("statusBanner").classList.add("hidden");
+      }
+
+      async function fetchRepos(usernameInput) {
+        const username = extractUsername(usernameInput);
+        if (!username) {
+          showBanner("Enter a valid GitHub profile URL or username.", true);
+          return;
+        }
+
+        const refreshIcon = document.getElementById("refreshIcon");
+        refreshIcon.classList.add("animate-spin");
+        hideBanner();
+
+        try {
+          let page = 1;
+          let allRepos = [];
+          while (page <= 5) {
+            const res = await fetch(
+              `https://api.github.com/users/${encodeURIComponent(username)}/repos?per_page=100&sort=updated&page=${page}`,
+              { headers: { Accept: "application/vnd.github+json" } }
+            );
+            if (!res.ok) {
+              if (res.status === 404) throw new Error(`GitHub user "${username}" not found.`);
+              if (res.status === 403) throw new Error("GitHub API rate limit reached (60/hr). Using cached data.");
+              throw new Error(`GitHub API error (${res.status}).`);
+            }
+            const batch = await res.json();
+            allRepos = allRepos.concat(batch);
+            if (batch.length < 100) break;
+            page++;
+          }
+
+          state.username = username;
+          state.repos = allRepos.map((r) => ({
+            id: r.id,
+            name: r.name,
+            full_name: r.full_name,
+            owner: { login: r.owner?.login || username },
+            html_url: r.html_url,
+            description: r.description || "",
+            homepage: r.homepage || "",
+            has_pages: Boolean(r.has_pages),
+            language: r.language || "",
+            stargazers_count: r.stargazers_count || 0,
+            fork: Boolean(r.fork),
+            updated_at: r.updated_at,
+            default_branch: r.default_branch || "main",
+            topics: Array.isArray(r.topics) ? r.topics : []
+          }));
+          state.lastSync = new Date().toISOString();
+
+          // Ensure every repo has an initialized pref entry preserving user toggles
+          for (const repo of state.repos) {
+            if (!state.repoPrefs[repo.full_name]) {
+              state.repoPrefs[repo.full_name] = {
+                showLaunch: false,
+                launchUrl: getDefaultLaunchUrl(repo),
+                pinned: false
+              };
+            }
+          }
+
+          saveState();
+          render();
+          showBanner(`Synced ${state.repos.length} repositories for ${username}.`);
+          setTimeout(hideBanner, 3000);
+        } catch (err) {
+          showBanner(err.message || "Offline — showing cached repositories.", true);
+        } finally {
+          refreshIcon.classList.remove("animate-spin");
+        }
+      }
+
+      function formatDate(iso) {
+        if (!iso) return "Never";
+        const d = new Date(iso);
+        return d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+      }
+
+      function render() {
+        applyThemeAndColors();
+
+        const headerSub = document.getElementById("headerSubtitle");
+        headerSub.textContent = state.username ? `github.com/${state.username}` : "No GitHub profile linked";
+
+        const githubInput = document.getElementById("githubInput");
+        if (!githubInput.value && state.username) {
+          githubInput.value = `https://github.com/${state.username}`;
+        }
+
+        document.getElementById("toggleShowForks").checked = state.settings.showForks;
+
+        // Update filter buttons
+        document.querySelectorAll(".filter-btn").forEach((btn) => {
+          const active = btn.dataset.filter === state.filter;
+          btn.className = active
+            ? "filter-btn px-2.5 py-1.5 rounded-lg border border-accent bg-accent text-accentText transition"
+            : "filter-btn px-2.5 py-1.5 rounded-lg border border-borderCol bg-surface text-textMuted hover:text-textMain transition";
+        });
+
+        const query = state.search.trim().toLowerCase();
+        let filtered = state.repos.filter((repo) => {
+          if (!state.settings.showForks && repo.fork) return false;
+          const pref = getRepoPref(repo);
+          if (state.filter === "launch" && !pref.showLaunch) return false;
+          if (state.filter === "pinned" && !pref.pinned) return false;
+          if (query) {
+            const hay = `${repo.name} ${repo.description} ${repo.language} ${(repo.topics || []).join(" ")}`.toLowerCase();
+            if (!hay.includes(query)) return false;
+          }
+          return true;
+        });
+
+        // Sort pinned first, then by updated date
+        filtered.sort((a, b) => {
+          const pa = getRepoPref(a).pinned ? 1 : 0;
+          const pb = getRepoPref(b).pinned ? 1 : 0;
+          if (pa !== pb) return pb - pa;
+          return new Date(b.updated_at) - new Date(a.updated_at);
+        });
+
+        document.getElementById("repoCountLabel").textContent =
+          `${filtered.length} ${filtered.length === 1 ? "repository" : "repositories"}`;
+        document.getElementById("lastSyncLabel").textContent =
+          state.lastSync ? `Synced ${formatDate(state.lastSync)}` : "Not synced yet";
+
+        const grid = document.getElementById("repoGrid");
+        const emptyState = document.getElementById("emptyState");
+
+        if (filtered.length === 0) {
+          grid.innerHTML = "";
+          emptyState.classList.remove("hidden");
+          return;
+        }
+
+        emptyState.classList.add("hidden");
+        grid.innerHTML = filtered
+          .map((repo) => {
+            const pref = getRepoPref(repo);
+            const launchBtnHtml = pref.showLaunch
+              ? `<a href="${escapeHtml(pref.launchUrl)}" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold rounded-xl bg-accent text-accentText hover:opacity-90 transition active:scale-95">
+                   <svg class="w-3.5 h-3.5"><use href="#ico-rocket"/></svg>
+                   Launch
+                 </a>`
+              : "";
+
+            const pinBadge = pref.pinned
+              ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-surfaceAlt text-highlight border border-borderCol">
+                   <svg class="w-3 h-3"><use href="#ico-pin"/></svg>Pinned
+                 </span>`
+              : "";
+
+            const forkBadge = repo.fork
+              ? `<span class="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-md bg-surfaceAlt text-textMuted border border-borderCol">
+                   <svg class="w-3 h-3"><use href="#ico-fork"/></svg>Fork
+                 </span>`
+              : "";
+
+            const langBadge = repo.language
+              ? `<span class="text-[11px] font-semibold text-highlight">${escapeHtml(repo.language)}</span>`
+              : "";
+
+            return `
+              <article class="rounded-2xl bg-surface border border-borderCol p-4 flex flex-col gap-3 transition hover:border-highlight/60">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h2 class="text-base font-extrabold text-textMain truncate">${escapeHtml(repo.name)}</h2>
+                      ${pinBadge}
+                      ${forkBadge}
+                    </div>
+                    <p class="text-xs text-textMuted mt-1 line-clamp-2">
+                      ${repo.description ? escapeHtml(repo.description) : "No description"}
+                    </p>
+                  </div>
+
+                  <button type="button" data-gear="${escapeHtml(repo.full_name)}" title="Configure Launch Link"
+                    class="p-2 rounded-xl bg-surfaceAlt border border-borderCol text-textMuted hover:text-highlight hover:border-highlight transition shrink-0 active:scale-95">
+                    <svg class="w-4 h-4"><use href="#ico-settings"/></svg>
+                  </button>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-borderCol">
+                  <div class="flex items-center gap-3 text-xs text-textMuted">
+                    ${langBadge}
+                    <span>Updated ${formatDate(repo.updated_at)}</span>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    <button type="button" data-info="${escapeHtml(repo.full_name)}"
+                      class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold rounded-xl bg-surfaceAlt border border-borderCol text-textMain hover:border-highlight transition active:scale-95">
+                      <svg class="w-3.5 h-3.5 text-highlight"><use href="#ico-info"/></svg>
+                      Info
+                    </button>
+
+                    <a href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold rounded-xl bg-surfaceAlt border border-borderCol text-textMain hover:border-highlight transition active:scale-95">
+                      <svg class="w-3.5 h-3.5"><use href="#ico-code"/></svg>
+                      Repo
+                    </a>
+
+                    ${launchBtnHtml}
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Open Per-Repo Gear Modal
+      function openGearModal(fullName) {
+        const repo = state.repos.find((r) => r.full_name === fullName);
+        if (!repo) return;
+        activeGearRepo = repo;
+        const pref = getRepoPref(repo);
+
+        document.getElementById("gearRepoTitle").textContent = repo.name;
+        document.getElementById("gearShowLaunch").checked = pref.showLaunch;
+        document.getElementById("gearLaunchUrl").value = pref.launchUrl || getDefaultLaunchUrl(repo);
+        document.getElementById("gearPinned").checked = pref.pinned;
+        document.getElementById("repoGearModal").classList.remove("hidden");
+      }
+
+      // Open Repo Info Modal
+      function openInfoModal(fullName) {
+        const repo = state.repos.find((r) => r.full_name === fullName);
+        if (!repo) return;
+        activeInfoRepo = repo;
+        const pref = getRepoPref(repo);
+
+        document.getElementById("infoOwner").textContent = repo.owner?.login || state.username;
+        document.getElementById("infoTitle").textContent = repo.name;
+        document.getElementById("infoDesc").textContent = repo.description || "No description provided.";
+        document.getElementById("infoLang").textContent = repo.language || "—";
+        document.getElementById("infoUpdated").textContent = formatDate(repo.updated_at);
+        document.getElementById("infoBranch").textContent = repo.default_branch || "main";
+        document.getElementById("infoPages").textContent = repo.has_pages ? "Enabled" : "Not detected";
+
+        const topicsEl = document.getElementById("infoTopics");
+        topicsEl.innerHTML = (repo.topics || [])
+          .map((t) => `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-surfaceAlt border border-borderCol text-highlight">#${escapeHtml(t)}</span>`)
+          .join("");
+
+        const readmeBox = document.getElementById("readmeBox");
+        readmeBox.classList.add("hidden");
+        readmeBox.textContent = "";
+
+        document.getElementById("infoRepoLink").href = repo.html_url;
+
+        const infoLaunch = document.getElementById("infoLaunchLink");
+        if (pref.showLaunch && pref.launchUrl) {
+          infoLaunch.href = pref.launchUrl;
+          infoLaunch.classList.remove("hidden");
+        } else {
+          infoLaunch.classList.add("hidden");
+        }
+
+        document.getElementById("repoInfoModal").classList.remove("hidden");
+      }
+
+      // Render Color Presets in Settings
+      function initColorPresets() {
+        const container = document.getElementById("colorPresets");
+        container.innerHTML = COLOR_PRESETS.map(
+          (p) => `
+            <button type="button" title="${p.name}" data-preset-accent="${p.accent}" data-preset-highlight="${p.highlight}"
+              class="h-9 rounded-xl border border-borderCol flex items-center justify-center transition active:scale-95"
+              style="background:${p.accent}">
+              <span class="w-3 h-3 rounded-full" style="background:${p.highlight}"></span>
+            </button>
+          `
+        ).join("");
+      }
+
+      // Event Listeners
+      document.getElementById("profileForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        fetchRepos(document.getElementById("githubInput").value);
+      });
+
+      document.getElementById("btnRefresh").addEventListener("click", () => {
+        const val = document.getElementById("githubInput").value || state.username;
+        if (val) fetchRepos(val);
+      });
+
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        state.search = e.target.value;
+        render();
+      });
+
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.filter = btn.dataset.filter;
+          saveState();
+          render();
+        });
+      });
+
+      // Delegated card button clicks
+      document.getElementById("repoGrid").addEventListener("click", (e) => {
+        const gearBtn = e.target.closest("[data-gear]");
+        if (gearBtn) {
+          openGearModal(gearBtn.dataset.gear);
+          return;
+        }
+        const infoBtn = e.target.closest("[data-info]");
+        if (infoBtn) {
+          openInfoModal(infoBtn.dataset.info);
+        }
+      });
+
+      // Gear modal actions
+      document.getElementById("gearResetUrl").addEventListener("click", () => {
+        if (!activeGearRepo) return;
+        document.getElementById("gearLaunchUrl").value = getDefaultLaunchUrl(activeGearRepo);
+      });
+
+      document.getElementById("gearSaveBtn").addEventListener("click", () => {
+        if (!activeGearRepo) return;
+        const showLaunch = document.getElementById("gearShowLaunch").checked;
+        let launchUrl = document.getElementById("gearLaunchUrl").value.trim();
+        if (launchUrl && !/^https?:\/\//i.test(launchUrl)) {
+          launchUrl = `https://${launchUrl}`;
+        }
+        const pinned = document.getElementById("gearPinned").checked;
+
+        state.repoPrefs[activeGearRepo.full_name] = {
+          showLaunch,
+          launchUrl: launchUrl || getDefaultLaunchUrl(activeGearRepo),
+          pinned
+        };
+        saveState();
+        document.getElementById("repoGearModal").classList.add("hidden");
+        render();
+      });
+
+      // Fetch README in Info modal
+      document.getElementById("btnLoadReadme").addEventListener("click", async () => {
+        if (!activeInfoRepo) return;
+        const box = document.getElementById("readmeBox");
+        box.classList.remove("hidden");
+        box.textContent = "Loading README.md...";
+        try {
+          const url = `https://raw.githubusercontent.com/${activeInfoRepo.full_name}/${activeInfoRepo.default_branch}/README.md`;
+          const res = await fetch(url);
+          if (!res.ok) throw new Error("No README.md found on default branch.");
+          const text = await res.text();
+          box.textContent = text.slice(0, 6000) + (text.length > 6000 ? "\n\n...(truncated)" : "");
+        } catch (err) {
+          box.textContent = err.message || "Unable to load README offline.";
+        }
+      });
+
+      // Settings modal & themes
+      document.getElementById("btnOpenSettings").addEventListener("click", () => {
+        document.getElementById("settingsModal").classList.remove("hidden");
+      });
+
+      document.querySelectorAll(".theme-choice-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.settings.theme = btn.dataset.themeChoice;
+          saveState();
+          render();
+        });
+      });
+
+      document.getElementById("colorPresets").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-preset-accent]");
+        if (!btn) return;
+        state.settings.accent = btn.dataset.presetAccent;
+        state.settings.highlight = btn.dataset.presetHighlight;
+        saveState();
+        render();
+      });
+
+      document.getElementById("customAccentInput").addEventListener("input", (e) => {
+        state.settings.accent = e.target.value;
+        saveState();
+        render();
+      });
+
+      document.getElementById("customHighlightInput").addEventListener("input", (e) => {
+        state.settings.highlight = e.target.value;
+        saveState();
+        render();
+      });
+
+      document.getElementById("toggleShowForks").addEventListener("change", (e) => {
+        state.settings.showForks = e.target.checked;
+        saveState();
+        render();
+      });
+
+      // Close modal buttons & backdrop taps
+      document.querySelectorAll("[data-close]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.getElementById(btn.dataset.close).classList.add("hidden");
+        });
+      });
+
+      ["repoGearModal", "repoInfoModal", "settingsModal"].forEach((id) => {
+        const modal = document.getElementById(id);
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) modal.classList.add("hidden");
+        });
+      });
+
+      // Register Service Worker for offline PWA mode
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+
+      // Initialize UI and dismiss splash screen
+      initColorPresets();
+      render();
+      setTimeout(() => {
+        const splash = document.getElementById("splashScreen");
+        splash.classList.add("opacity-0", "pointer-events-none");
+        setTimeout(() => splash.remove(), 320);
+      }, 450);
+    })();
+  </script>
+</body>
+</html>

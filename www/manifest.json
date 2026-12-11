@@ -1,0 +1,17 @@
+{
+  "name": "Reaper Git",
+  "short_name": "Reaper Git",
+  "description": "Offline-first GitHub repository browser and app launcher",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "./assets/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
