@@ -1,5 +1,28 @@
-node_modules/
-android/
-*.apk
-*.aab
+# Operating system files
 .DS_Store
+Thumbs.db
+*.swp
+*.bak
+*~
+
+# Dependencies, logs and root build output
+node_modules/
+/dist/
+/build/
+*.log
+
+# Android project (recreated by npm run android:add)
+/android/
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+
+# Secrets and signing keys
+.env
+.env.*
+*.jks
+*.keystore
+
+# Never ignore www/ or www/css/app.css. The PWA needs them.
