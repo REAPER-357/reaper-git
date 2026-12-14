@@ -1,6 +1,6 @@
 {
   "name": "Reaper Git",
-  "short_name": "Reaper Git",
+  "short_name": "Git Launcher",
   "description": "Offline-first GitHub repository browser and app launcher",
   "start_url": "./index.html",
   "display": "standalone",
